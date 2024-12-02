@@ -20,6 +20,7 @@ public class Printer {
         readInput();
     }
     public String print(String s) throws IOException {
+        handler.sendToClient("Printer:"+s);
         if(!printerError){
             return s;
         }

@@ -76,10 +76,6 @@ public class simulation extends Application {
         empty.setStyle("-fx-border-color: black; -fx-border-width: 5;-fx-background-color: white;");
 
 
-
-        VBox reader = new VBox();
-        reader.setAlignment(Pos.TOP_RIGHT);
-
         root.setCenter(empty);
 
         screen.setMaxSize(900,800);
@@ -88,17 +84,14 @@ public class simulation extends Application {
         root.setStyle(" -fx-background-color: grey;");
         root.setMaxSize(1000,1000);
         root.setMinSize(1000,1000);
-        //root.setCenter(screen);
-        root.setBottom(reader);
         rooty.setCenter(root);
 
-
         sendObjectToServer("template_done");
+            
 
-
-
-
-
+        /*========================================
+        /TODO: anything else you want to put in the javaFX simulation should go here
+         ==========================================*/
 
 
         Scene scene = new Scene(rooty, 1200, 1000);
@@ -114,11 +107,11 @@ public class simulation extends Application {
             background = blueBack;
             select = blueSelect;
             color++;
-        } else if(count==1){
+        } else if(color==1){
             background = pinkBack;
             select = pinkSelect;
             color++;
-        } else{
+        } else if(color==2){
             background = greenBack;
             select = greenSelect;
             color = 0;
@@ -175,10 +168,8 @@ public class simulation extends Application {
                 option.setStyle("-fx-background-radius: 20;");
                 boolean check = (boolean) template.getOptions(i).getSecond();
                 if(check){
-
                     option.setStyle(" -fx-background-color: " + select +"; -fx-background-radius: 20;");
                 }
-
                 int finalI = i;
                 option.setOnMouseClicked(event -> {
                     int county = 0;
@@ -195,7 +186,6 @@ public class simulation extends Application {
                         template.getOptions(finalI).setSecond(true);
                         option.setStyle(" -fx-background-color: " + select +"; -fx-background-radius: 20;");
                     }
-
                 });
                 stuff.getChildren().add(option);
             }
@@ -224,9 +214,7 @@ public class simulation extends Application {
                         sendObjectToServer(template);
                     }
                     if(finalI==0){
-
                     }
-
                 });
             } else{
                 Region blankSpace = new Region();
@@ -272,41 +260,44 @@ public class simulation extends Application {
         }
     }
 
+    /*=======================================
+    /TODO: Use these whenever you want to force a failure (for testing purposes in the demo)
+    sendObjectToServer("print_fail");
+    sendObjectToServer("read_fail");
+    sendObjectToServer("trip_sensor");
+
+     ========================================*/
+
     private void listenForServerMessages() {
         try {
             Object message;
             while ((message = in.readObject()) != null) {
-                if(message  instanceof String){
+                if (message instanceof String msg) {
+                    switch (msg.split(":")[0].toLowerCase()) {
+                        case "reader" -> {
+                            String[] parts = msg.split(":");
+                            readerField.setText(parts[1]);
+                            readerField.setEditable(false);
+                        }
+                        case "ejected" -> {
+                            readerField.setText("");
+                            readerField.setEditable(true);
+                        }
+                        case "printer" -> {
+                            /*================================================
+                            /TODO: However you want to react to the printers message goes here
+                             ================================================*/
 
-                    String msg = (String) message;
-                    if (msg.startsWith("reader")) {
-                        String[] parts = msg.split(":");
-                        readerField.setText(parts[1]);
-                        readerField.setEditable(false);
-                    }else if(msg.equals("ejected")){
-                        readerField.setText("");
-                        readerField.setEditable(true);
+                        }
+                        default -> System.out.println("Unhandled message: " + msg);
                     }
-                } else {
-                    Object finalMessage = message;
-                    Platform.runLater(() -> {
-                        showTemplate((Template) finalMessage);
-                    });
-
+                } else if (message instanceof Template template) {
+                    Platform.runLater(() -> showTemplate(template));
                 }
-
             }
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
         }
     }
-
-
-
-
-
-
-
-
 
 }

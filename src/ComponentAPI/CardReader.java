@@ -56,7 +56,6 @@ public class CardReader {
                 String idtype = handler.getInput().toLowerCase();
                 switch (idtype) {
                     case "id":
-                        System.out.println("Card ID: " + getCardNumber());
                         break;
                     case "a":
                         readCard("a");
@@ -67,12 +66,11 @@ public class CardReader {
 
                         break;
                     case "type":
-                        System.out.println("The card type: "+getCardType());
                         break;
                     case "eject":
                         eraseEjectCard();
                         break;
-                    case "f2":
+                    case "read_fail":
                         setFail();
                         break;
                     default:
@@ -86,7 +84,6 @@ public class CardReader {
     private synchronized String readCard(String idtype){
         if(!fail) {
             if (cardIn) {
-                System.out.println("there is already a card in the machine");
                 return null;
             } else {
 
@@ -94,14 +91,12 @@ public class CardReader {
                 if (idtype.equalsIgnoreCase("A")) {
                     type = cardType.ADMIN;
                     generateID();
-                    System.out.println(idtype + " " + ID);
                     handler.sendToClient("reader:"+idtype +" "+ getCardNumber());
                     return ID;
 
                 } else if (idtype.equalsIgnoreCase("V")) {
                     type = cardType.VOTER;
                     generateID();
-                    System.out.println(idtype + " " + ID);
                     handler.sendToClient("reader:"+idtype +" "+ getCardNumber());
                     return ID;
 
@@ -116,7 +111,6 @@ public class CardReader {
     private void setFail(){
         eraseEjectCard();
         fail = true;
-        System.out.println("forced the card reader to fail!");
 
     }
     private void generateID(){

@@ -24,10 +24,8 @@ public class TamperSensor {
                 String idtype = handler.getInput().toLowerCase();
                 switch (idtype) {
                     case "tamper":
-                        System.out.println("Is the machine tampered? " + isTampered());
                         break;
-                    case "f4":
-                        System.out.println("tamper sensor has been triggered");
+                    case "trip_sensor":
                         tamperedMachine();
                         break;
                     default:

@@ -11,21 +11,12 @@ public class InputHandler {
     private static InputHandler instance;
     private AtomicBoolean status = new AtomicBoolean(false);
     private String inputty = "";
-    List<String> lists = new ArrayList<>();
     int port = 1234;
     private ServerSocket serverSocket;
 
     private ObjectOutputStream clientOut;
 
     private InputHandler() {
-        lists.add("tamper");
-        lists.add("id");
-        lists.add("a");
-        lists.add("v");
-        lists.add("f");
-        lists.add("eject");
-        lists.add("type");
-        lists.add("print");
         try {
             serverSocket = new ServerSocket(port);
             System.out.println("Server is listening on port " + port);
@@ -96,7 +87,8 @@ public class InputHandler {
     }
 
 
-    public void sendToClient(Object message) {
+    public synchronized void sendToClient(Object message) {
+
         if (clientOut != null) {
             try {
                 clientOut.writeObject(message);
@@ -107,5 +99,6 @@ public class InputHandler {
                 e.printStackTrace();
             }
         }
+
     }
 }

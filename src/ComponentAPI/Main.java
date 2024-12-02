@@ -24,9 +24,6 @@ public class Main {
             System.out.print("");//needed so the jvm doesnt shut down while loop(i think). its dumb i know but it works
         }
 
-
-
-
     }
 
 

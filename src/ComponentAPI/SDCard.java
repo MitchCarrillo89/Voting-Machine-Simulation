@@ -48,14 +48,12 @@ public class SDCard {
     public void writeFile(String content) throws IOException {
         if (type == 'W'&&(!fail)) {
             if (!tamper.isTampered()) {
-                // Open the file for writing in append mode (second argument 'true' enables appending)
                 try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName, true))) {
                     // Write the content to the file
                     writer.write(content);
                     writer.write("=================================================================");
-                    writer.newLine(); // Optionally add a new line after writing
+                    writer.newLine();
                 } catch (IOException e) {
-                    // Handle the exception (print stack trace, etc.)
                     e.printStackTrace();
                 }
             }
