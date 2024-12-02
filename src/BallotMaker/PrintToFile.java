@@ -1,7 +1,10 @@
+package BallotMaker;
+
 import javafx.scene.control.ListView;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import BallotMaker.PropositionLine;
 
 public class PrintToFile {
     ListView<PropositionLine> props ;

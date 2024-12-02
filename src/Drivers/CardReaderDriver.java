@@ -1,6 +1,14 @@
 package Drivers;
 
+import ComponentAPI.CardReader;
+
 public class CardReaderDriver {
+
+    private CardReader cardReader;
+
+    public CardReaderDriver() {
+        cardReader = new CardReader();
+    }
     public String readCard(){
         //TODO Implement Method
         return "";

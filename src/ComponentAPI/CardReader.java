@@ -1,3 +1,5 @@
+package ComponentAPI;
+
 import java.util.Scanner;
 
 public class CardReader {
