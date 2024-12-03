@@ -1,0 +1,11 @@
+Voter ID: iVsmmrKUub
+Measure: 
+Selected: 
+Candidate B
+Voter ID: iVsmmrKUub
+Measure: 
+Selected: 
+Candidate X
+
+Candidate Y
+=================================================================

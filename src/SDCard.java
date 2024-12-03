@@ -18,29 +18,30 @@ public class SDCard {
 
 
     public void openFileForWriting() throws IOException {
-        if(type == 'w'&&(!fail)) {
+        if(type == 'W'&&(!fail)) {
             writer = new BufferedWriter(new FileWriter(fileName, true));
         }
     }
+
     public void openFileForReading() throws IOException {
         if(type == 'R'&&(!fail)) {
+            System.out.println("Opening file for reading: " + fileName);
             reader = new BufferedReader(new FileReader(fileName));
-            fileContents = readFile();
         }
     }
 
     public String readFile() throws IOException {
-        if(type == 'R'&&(!fail)) {
-
-            StringBuilder sb = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                sb.append(line).append("\n");
-            }
-            return sb.toString();
+        StringBuilder contentsFromFile = new StringBuilder();
+        System.out.println("Reading file: " + fileName);
+        while(reader.ready()) {
+            contentsFromFile.append(reader.readLine()).append("\n");
         }
-        return null;
+
+        fileContents = contentsFromFile.toString();
+
+        return fileContents;
     }
+
     public void writeFile(String content) throws IOException {
         if (type == 'W'&&(!fail)) {
             if (!tamper.isTampered()) {
@@ -50,6 +51,7 @@ public class SDCard {
                     writer.write(content);
                     writer.write("=================================================================");
                     writer.newLine(); // Optionally add a new line after writing
+                    System.out.println("Content written to file: " + fileName);
                 } catch (IOException e) {
                     // Handle the exception (print stack trace, etc.)
                     e.printStackTrace();
@@ -57,7 +59,6 @@ public class SDCard {
             }
         }
     }
-
 
     public void closeFile() throws IOException {
         if (reader != null) {

@@ -20,3 +20,23 @@ Candidate Y
 
 Candidate Z
 =================================================================
+Voter ID: jgMvra5QZJ
+Measure: You are about to begin voting. Tap each option to select or deselect.
+Selected: Voter ID: jgMvra5QZJ
+Measure: 
+Selected: 
+Candidate W
+
+Candidate X
+=================================================================
+Voter ID: OJ69ryB9ZX
+Measure: 
+Selected: 
+Candidate B
+Voter ID: OJ69ryB9ZX
+Measure: 
+Selected: 
+Candidate W
+
+Candidate X
+=================================================================

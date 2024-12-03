@@ -36,9 +36,24 @@ public class VotingProcess {
         // Voting process
         while (true) {
             if (screen.exitReady()) {
+
+                // Ensure currentTemplate is not null
+                if (screen.returnTemplate() == null) {
+                    System.err.println("Error: No template is currently active.");
+                    continue;
+                }
+
                 if ((boolean) screen.returnTemplate().getButtons(2).getSecond()) { // "Next" or "Submit" button
-                    if (confirm) break; // Confirm submission and exit
-                    if (first) ballotIterator.set(screen.returnTemplate()); // Save user selection
+                    if (confirm) {
+                        while (!screen.exitReady()) {
+                            Thread.sleep(10); // Wait until user acknowledges the end template
+                        }
+                        break; // Exit after showing the endTemplate
+                    }
+                    if (first) {
+                        System.out.println("Saving user selection for: " + screen.returnTemplate().getHeader());
+                        ballotIterator.set(screen.returnTemplate()); // Save user selection
+                    }
                     first = true;
 
                     if (ballotIterator.hasNext()) {
@@ -47,7 +62,7 @@ public class VotingProcess {
                         screen.showTemplate(outro);
                         confirm = true;
                     }
-                } else { // "Back" button
+                } else if ((boolean) screen.returnTemplate().getButtons(0).getSecond()) { // "Back" button
                     confirm = false;
                     if (ballotIterator.hasPrevious()) {
                         screen.showTemplate(ballotIterator.previous());
@@ -55,6 +70,10 @@ public class VotingProcess {
                 }
             }
         }
+
+        System.out.println("Voting process complete.");
+        System.out.println("Returning filled ballot.");
+        System.out.println(ballot);
 
         return ballot;
     }

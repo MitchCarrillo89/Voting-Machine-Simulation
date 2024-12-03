@@ -1,5 +1,3 @@
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -21,28 +19,41 @@ public class BlankBallot {
     private static ArrayList<Template> loadBallotTemplates(String filePath) {
         ArrayList<Template> templates = new ArrayList<>();
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-            String ballotHeader = reader.readLine(); // Read ballot name/header
-            System.out.println("Ballot Header: " + ballotHeader);
+        SDCard sdCard = new SDCard(filePath, 'R'); // Use SDCard for reading
+        try {
+            sdCard.openFileForReading();
+            String fileContents = sdCard.readFile();
 
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] parts = line.split(", ");
-                if (parts.length < 3) continue; // Skip invalid lines
+            if (fileContents != null) {
+                String[] lines = fileContents.split("\n");
+                String ballotHeader = lines[0]; // First line is the header
+                System.out.println("Ballot Header: " + ballotHeader);
 
-                Template template = new Template();
-                template.setHeader(parts[0]); // Proposition name
-                template.setConstraint(Integer.parseInt(parts[1])); // Constraint
-                String[] options = new String[parts.length - 2];
-                System.arraycopy(parts, 2, options, 0, options.length); // Extract options
-                template.setOptions(options);
-                template.setButtons("Back", "", "Next"); // Default buttons
+                for (int i = 1; i < lines.length; i++) {
+                    String[] parts = lines[i].split(", ");
+                    if (parts.length < 3) continue;
 
-                templates.add(template);
+                    Template template = new Template();
+                    template.setHeader(parts[0]);
+                    template.setConstraint(Integer.parseInt(parts[1]));
+
+                    String[] options = new String[parts.length - 2];
+                    System.arraycopy(parts, 2, options, 0, options.length);
+                    template.setOptions(options);
+                    template.setButtons("Back", "", "Next");
+
+                    templates.add(template);
+                }
             }
         } catch (IOException e) {
             e.printStackTrace();
             System.out.println("Failed to load ballot templates. Returning an empty ballot.");
+        } finally {
+            try {
+                sdCard.closeFile();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
 
         return templates;

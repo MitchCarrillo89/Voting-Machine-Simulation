@@ -12,6 +12,8 @@ public class Voting {
         Ballot filledBallot = null;
         try {
             filledBallot = VotingProcess.vote(blankBallot);
+            System.out.println("Voting complete: filled ballot for voter ID: " + voterID);
+            System.out.println(filledBallot);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
             // TODO alert monitor
