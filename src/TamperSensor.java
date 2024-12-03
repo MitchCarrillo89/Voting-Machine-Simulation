@@ -1,5 +1,3 @@
-import java.util.Scanner;
-
 public class TamperSensor {
     private boolean tampered = false;
     private InputHandler handler = InputHandler.getInstance();

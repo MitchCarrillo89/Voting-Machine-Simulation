@@ -1,5 +1,3 @@
-import java.util.List;
-
 public class Screen {
     private boolean userDone = false;
 
@@ -21,6 +19,7 @@ public class Screen {
 
     public String greenBack = "#d9fadc";
     public String greenSelect = "#9EDF9C";
+    private Template current;
     private InputHandler handler = InputHandler.getInstance();
 
 
@@ -36,6 +35,10 @@ public class Screen {
         return userDone;
     }
 
+    public Template returnTemplate(){
+        return current;
+    }
+
     private void readInput() {
         new Thread(() -> {
             while (true) {
@@ -43,6 +46,7 @@ public class Screen {
                 switch (idtype) {
                     case "template_done":
                         userDone = true;
+                        current = handler.getTemplate();
                         break;
                     default:
                         continue;
@@ -53,4 +57,3 @@ public class Screen {
         }).start();
     }
 }
-

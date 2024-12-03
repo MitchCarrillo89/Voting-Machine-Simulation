@@ -1,6 +1,3 @@
-import javafx.animation.KeyFrame;
-import javafx.animation.PauseTransition;
-import javafx.animation.Timeline;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
@@ -8,18 +5,15 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 
-
-import java.io.*;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 
 public class simulation extends Application {
 
@@ -220,12 +214,8 @@ public class simulation extends Application {
                 buttonField.getChildren().add(button1);
                 int finalI = i;
                 button1.setOnMouseClicked(event -> {
-                    if(finalI==2){
-                        sendObjectToServer(template);
-                    }
-                    if(finalI==0){
-
-                    }
+                    template.getButtons(finalI).setSecond(true);
+                    sendObjectToServer(template);
 
                 });
             } else{

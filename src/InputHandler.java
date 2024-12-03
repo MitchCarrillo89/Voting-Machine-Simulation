@@ -1,31 +1,21 @@
-import javafx.application.Platform;
-
-import java.io.*;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class InputHandler {
     private static InputHandler instance;
     private AtomicBoolean status = new AtomicBoolean(false);
     private String inputty = "";
-    List<String> lists = new ArrayList<>();
     int port = 1234;
     private ServerSocket serverSocket;
 
     private ObjectOutputStream clientOut;
+    private Template returnTemplate;
 
     private InputHandler() {
-        lists.add("tamper");
-        lists.add("id");
-        lists.add("a");
-        lists.add("v");
-        lists.add("f");
-        lists.add("eject");
-        lists.add("type");
-        lists.add("print");
         try {
             serverSocket = new ServerSocket(port);
             System.out.println("Server is listening on port " + port);
@@ -45,6 +35,9 @@ public class InputHandler {
 
     public synchronized String getInput() {
         return inputty;
+    }
+    public synchronized Template getTemplate() {
+        return returnTemplate;
     }
 
     public synchronized void clearInput() {
@@ -86,6 +79,7 @@ public class InputHandler {
 
                 } else {
                     inputty = "template_done";
+                    returnTemplate = (Template) message;
                 }
             }
 
@@ -96,7 +90,8 @@ public class InputHandler {
     }
 
 
-    public void sendToClient(Object message) {
+    public synchronized void sendToClient(Object message) {
+
         if (clientOut != null) {
             try {
                 clientOut.writeObject(message);
@@ -107,5 +102,6 @@ public class InputHandler {
                 e.printStackTrace();
             }
         }
+
     }
 }
