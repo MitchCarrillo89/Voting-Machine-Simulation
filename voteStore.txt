@@ -1,0 +1,11 @@
+Voter ID: hjJ9HjLYu9
+Measure: 
+Selected: 
+Candidate B
+Voter ID: hjJ9HjLYu9
+Measure: 
+Selected: 
+Candidate X
+
+Candidate Y
+=================================================================

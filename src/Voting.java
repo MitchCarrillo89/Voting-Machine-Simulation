@@ -3,7 +3,9 @@ public class Voting {
     private boolean endThread = false;
 
     public void newVoter(String voterID){
-        Ballot blankBallot = BlankBallot.generateBallot(voterID);
+        System.out.println("Voter ID: " + voterID);
+        String filePath = "resources/ballot.txt";
+        Ballot blankBallot = BlankBallot.generateBallot(voterID, filePath);
 
         if(endThread){return;}
 

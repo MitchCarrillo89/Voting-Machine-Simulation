@@ -1,0 +1,3 @@
+Election 2024 Ballot
+Vote for President, 1, Candidate A, Candidate B, Candidate C, Candidate D, Candidate E
+Vote for Senate, 2, Candidate V, Candidate W, Candidate X, Candidate Y, Candidate Z

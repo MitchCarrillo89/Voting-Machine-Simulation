@@ -60,7 +60,7 @@ public class Template implements Serializable {
         setConsdesc();
     }
 
-    public void setOptions(String a,String b,String c,String d,String e){
+    public void setOptions(String a, String b, String c, String d, String e) {
         option1 = new Tuple<>(a, false);
         option2 = new Tuple<>(b, false);
         option3 = new Tuple<>(c, false);
@@ -73,6 +73,14 @@ public class Template implements Serializable {
         options.add(option4);
         options.add(option5);
     }
+
+    public void setOptions(String[] optionsArray) {
+        options = new ArrayList<>();
+        for (String option : optionsArray) {
+            options.add(new Tuple<>(option, false));
+        }
+    }
+
 
     public void setButtons(String a,String b,String c){
         button1 = new Tuple<>(a, false);
