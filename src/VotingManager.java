@@ -9,7 +9,17 @@ public class VotingManager {
         boolean newProcess = true;
         AdminManager adminManager = new AdminManager();
 
+        // Start the monitor thread
+        Monitor monitor = new Monitor();
+        Thread monitorThread = new Thread(monitor);
+        monitorThread.start();
+
         while(true){
+            if (monitor.systemFailed()) {
+                System.out.println("System failed before voting.");
+                break;
+            }
+
             if(Screen.getInstance().exitReady()){
                 showIntro(adminManager);
                 break;
@@ -38,6 +48,12 @@ public class VotingManager {
                 newProcess = true;
                 showIntro(adminManager);
             }
+
+            if (monitor.systemFailed()) {
+                System.out.println("System failure detected during voting.");
+                break;
+            }
+
             Thread.sleep(10);
         }
 

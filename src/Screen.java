@@ -17,6 +17,10 @@ public class Screen {
         return instance;
     }
 
+    public boolean checkFail() {
+        return false;
+    }
+
     public void showTemplate(Template template) {
         userDone = false;
         handler.sendToClient(template);
