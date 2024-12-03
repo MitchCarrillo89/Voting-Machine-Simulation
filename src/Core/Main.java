@@ -2,7 +2,6 @@ package Core;
 
 public class Main {
     public static void main(String[] args) {
-
-        VotingManager.votingManager();
+        System.out.println("Welcome to the Voting Machine.");
     }
 }

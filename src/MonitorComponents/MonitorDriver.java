@@ -1,6 +1,6 @@
 package MonitorComponents;
 
-public class Monitor {
+public class MonitorDriver {
     public boolean systemFailed(){
         //TODO Implement Method
         return false;

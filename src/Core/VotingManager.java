@@ -1,10 +1,20 @@
 package Core;
 
-import CardHolderComponents.CardHolder;
+import ComponentAPI.CardReader;
+import MonitorComponents.MonitorDriver;
 
 public class VotingManager {
-    public static void votingManager(){
-        CardHolder cardHolder = new CardHolder();
-        System.out.println("Running");
+
+    private CardReader cardReader;
+    private MonitorDriver monitorDriver;
+
+    public VotingManager() {
+        cardReader = new CardReader();
+        monitorDriver = new MonitorDriver();
+    }
+    public void powerOnMachine() {
+        if(!cardReader.isOpperation()) {
+
+        }
     }
 }
