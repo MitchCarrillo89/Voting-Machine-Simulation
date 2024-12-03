@@ -9,3 +9,14 @@ Candidate X
 
 Candidate Y
 =================================================================
+Voter ID: hvXXWHvQrh
+Measure: 
+Selected: 
+Candidate C
+Voter ID: hvXXWHvQrh
+Measure: 
+Selected: 
+Candidate Y
+
+Candidate Z
+=================================================================
