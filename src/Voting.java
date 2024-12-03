@@ -2,11 +2,11 @@ public class Voting {
     private boolean votingDone = false;
 
     public void newVoter(int voterID){
-        Ballot blankBallot = BlankBallot.generateBallot(voterID);
+        //Ballot blankBallot = BlankBallot.generateBallot(voterID);
 
-        Ballot filledBallot = VotingProcess.method(blankBallot);
+        //Ballot filledBallot = VotingProcess.method(blankBallot);
 
-        VoteRecording.submitVote(filledBallot);
+        //VoteRecording.submitVote(filledBallot);
 
         votingDone = true;
     }

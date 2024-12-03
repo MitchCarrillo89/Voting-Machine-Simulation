@@ -85,15 +85,7 @@ public class simulation extends Application {
         //root.setCenter(screen);
         root.setBottom(reader);
         rooty.setCenter(root);
-
-
         sendObjectToServer("template_done");
-
-
-
-
-
-
 
         Scene scene = new Scene(rooty, 1200, 1000);
 
