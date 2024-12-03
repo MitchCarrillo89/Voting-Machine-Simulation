@@ -9,7 +9,7 @@ public class VoteRecording {
             // TODO notify monitor
         }
 
-        SDCard sdCard = new SDCard('voteStore.txt', 'w');
+        SDCard sdCard = new SDCard("voteStore.txt", 'W');
         try {
             sdCard.writeFile(ballot.toString());
         } catch (IOException e) {

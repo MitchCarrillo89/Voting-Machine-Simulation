@@ -1,10 +1,21 @@
 public class Voting {
     private boolean votingDone = false;
+    private boolean endThread = false;
 
     public void newVoter(int voterID){
         Ballot blankBallot = BlankBallot.generateBallot(voterID);
 
-        Ballot filledBallot = VotingProcess.method(blankBallot);
+        if(endThread){return;}
+
+        Ballot filledBallot = null;
+        try {
+            filledBallot = VotingProcess.vote(blankBallot);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+            // TODO alert monitor
+        }
+
+        if(endThread){return;}
 
         VoteRecording.submitVote(filledBallot);
 
@@ -16,10 +27,10 @@ public class Voting {
     }
 
     public void endThread(){
-        // TODO interrupt
+        endThread = true;
     }
 
     public void failureDetected(){
-        // TODO
+        endThread();
     }
 }

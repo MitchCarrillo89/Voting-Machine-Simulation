@@ -1,41 +1,32 @@
 public class Screen {
+    // Singleton instance
+    private static final Screen instance = new Screen();
+
     private boolean userDone = false;
 
-
-    public void ScreenOn(){
-
-    }
-    public int constraint;
-    public int count = 0;
-
-    public String background = "#cad6e8";
-    public String select = "#aebcd6";
-
-    public String blueBack = "#cad6e8";
-    public String blueSelect = "#aebcd6";
-
-    public String pinkBack = "#f4ebf7";
-    public String pinkSelect = "#c4aad1";
-
-    public String greenBack = "#d9fadc";
-    public String greenSelect = "#9EDF9C";
     private Template current;
     private InputHandler handler = InputHandler.getInstance();
 
-
-
-    public Screen(){
+    // Private constructor to enforce singleton pattern
+    private Screen() {
         readInput();
     }
-    public void showTemplate(Template template){
+
+    // Public accessor for the singleton instance
+    public static Screen getInstance() {
+        return instance;
+    }
+
+    public void showTemplate(Template template) {
         userDone = false;
         handler.sendToClient(template);
     }
-    public boolean exitReady(){
+
+    public synchronized boolean exitReady() {
         return userDone;
     }
 
-    public Template returnTemplate(){
+    public synchronized Template returnTemplate() {
         return current;
     }
 
@@ -52,7 +43,6 @@ public class Screen {
                         continue;
                 }
                 handler.clearInput();
-
             }
         }).start();
     }

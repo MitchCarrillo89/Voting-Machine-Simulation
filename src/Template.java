@@ -105,7 +105,7 @@ public class Template implements Serializable {
         StringBuilder output = new StringBuilder();
         output.append("Measure: ").append(getDescription()).append("\nSelected: ");
         for(Tuple<String, Boolean> option : options){
-            if(option.getSecond()) output.append("\n").append(option.getFirst());
+            if(option.getSecond()) output.append("\n").append(option.getFirst()).append("\n");
         }
         return output.toString();
     }
