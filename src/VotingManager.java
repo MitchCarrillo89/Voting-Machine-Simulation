@@ -23,7 +23,14 @@ public class VotingManager {
                     Voting voting = new Voting();
                     voting.newVoter(cardReader.getCardNumber());
 
+                    // Eject card after the voting process completes
+                    System.out.println("Ejecting card for voter.");
+                    cardReader.eraseEjectCard();
 
+                    // Reset screen for the next voter
+                    System.out.println("Resetting screen for the next voter.");
+
+                    System.out.println("Ready for Card Insertion");
                 }
             }
             if(!cardReader.cardPresent() && !newProcess){
