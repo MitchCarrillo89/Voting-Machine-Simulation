@@ -5,18 +5,28 @@ import java.util.List;
 public class VotingManager {
 
     public static void runVotingManager(int debugLevel) throws IOException, InterruptedException {
-        CardReader cardReader = new CardReader();
+        CardReader cardReader = CardReader.getInstance();
         boolean newProcess = true;
-        while(true){
+        AdminManager adminManager = new AdminManager();
 
-            if(cardReader.cardPresent() && newProcess)
-            {
+        while(true){
+            if(Screen.getInstance().exitReady()){
+                showIntro(adminManager);
+                break;
+            }
+            Thread.sleep(10);
+        }
+
+        while(true) {
+
+            if (cardReader.cardPresent() && newProcess) {
                 newProcess = false;
-                if(cardReader.getCardType() == CardReader.cardType.ADMIN){
+                if (cardReader.getCardType() == CardReader.cardType.ADMIN) {
                     if (debugLevel == 1)
                         System.out.println("Running Admin");
-                    AdminManager adminManager = new AdminManager();
+
                     adminManager.newAdmin(cardReader.getCardNumber());
+                    adminManager.startAdminWorkflow();
                 } else {
                     if (debugLevel == 1)
                         System.out.println("Running Voter");
@@ -24,15 +34,34 @@ public class VotingManager {
                     voting.newVoter(cardReader.getCardNumber());
                 }
             }
-            if(!cardReader.cardPresent() && !newProcess){
+            if (!cardReader.cardPresent() && !newProcess) {
                 newProcess = true;
+                showIntro(adminManager);
             }
             Thread.sleep(10);
         }
+
 
     }
 
     public static void main(String[] args) throws IOException, InterruptedException {
         runVotingManager(1);
     }
+
+    private static void showIntro(AdminManager adminManager) {
+        Template intro = new Template();
+        if(adminManager.isVotingClosed()){
+            intro.setHeader("VOTING IS CLOSED");
+            intro.setDescription("This voting machine is curently closed.");
+        } else {
+            intro.setHeader("VOTING IS OPEN");
+            intro.setDescription("Insert your voter card to begin.");
+        }
+        intro.setConstraint(0);
+        intro.setOptions("", "", "", "", "");
+        intro.setButtons("", "", "");
+
+        Screen.getInstance().showTemplate(intro);
+    }
 }
+

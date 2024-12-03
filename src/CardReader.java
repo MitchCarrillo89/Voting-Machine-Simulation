@@ -1,7 +1,8 @@
 public class CardReader {
+    // Singleton instance
+    private static final CardReader instance = new CardReader();
 
-
-    private boolean cardIn = false;
+    private volatile boolean cardIn = false;
     private boolean fail = false;
     private String ID = null;
     private cardType type = null;
@@ -10,11 +11,18 @@ public class CardReader {
     public enum cardType {
         ADMIN, VOTER
     }
-    public CardReader() {
+
+    // Private constructor to enforce singleton pattern
+    private CardReader() {
         readInput();
     }
 
-    public Boolean cardPresent (){
+    // Public accessor for the singleton instance
+    public static CardReader getInstance() {
+        return instance;
+    }
+
+    public synchronized Boolean cardPresent() {
         return cardIn;
     }
 
@@ -26,25 +34,22 @@ public class CardReader {
         return ID;
     }
 
-
-    public void ejectCard() {
+    public synchronized void ejectCard() {
         if (cardIn) {
             cardIn = false;
         }
     }
-    public void eraseEjectCard() {
+
+    public synchronized void eraseEjectCard() {
         ejectCard();
         type = null;
         ID = null;
         handler.sendToClient("ejected");
-
-
     }
 
-    public boolean checkFail(){
+    public boolean checkFail() {
         return fail;
     }
-
 
     private void readInput() {
         new Thread(() -> {
@@ -57,14 +62,12 @@ public class CardReader {
                         break;
                     case "a":
                         readCard("a");
-
                         break;
                     case "v":
                         readCard("v");
-
                         break;
                     case "type":
-                        System.out.println("The card type: "+getCardType());
+                        System.out.println("The card type: " + getCardType());
                         break;
                     case "eject":
                         eraseEjectCard();
@@ -76,32 +79,29 @@ public class CardReader {
                         continue;
                 }
                 handler.clearInput();
-
             }
         }).start();
     }
-    private synchronized String readCard(String idtype){
-        if(!fail) {
+
+    private synchronized String readCard(String idtype) {
+        if (!fail) {
             if (cardIn) {
-                System.out.println("there is already a card in the machine");
+                System.out.println("There is already a card in the machine.");
                 return null;
             } else {
-
                 cardIn = true;
                 if (idtype.equalsIgnoreCase("A")) {
                     type = cardType.ADMIN;
                     generateID();
                     System.out.println(idtype + " " + ID);
-                    handler.sendToClient("reader:"+idtype +" "+ getCardNumber());
+                    handler.sendToClient("reader:" + idtype + " " + getCardNumber());
                     return ID;
-
                 } else if (idtype.equalsIgnoreCase("V")) {
                     type = cardType.VOTER;
                     generateID();
                     System.out.println(idtype + " " + ID);
-                    handler.sendToClient("reader:"+idtype +" "+ getCardNumber());
+                    handler.sendToClient("reader:" + idtype + " " + getCardNumber());
                     return ID;
-
                 } else {
                     cardIn = false;
                     return null;
@@ -110,13 +110,14 @@ public class CardReader {
         }
         return null;
     }
-    private void setFail(){
+
+    private void setFail() {
         eraseEjectCard();
         fail = true;
-        System.out.println("forced the card reader to fail!");
-
+        System.out.println("Forced the card reader to fail!");
     }
-    private void generateID(){
+
+    private void generateID() {
         String AlphaNumericString = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
                 + "0123456789"
                 + "abcdefghijklmnopqrstuvxyz";
@@ -127,6 +128,4 @@ public class CardReader {
         }
         ID = sb.toString();
     }
-
 }
-

@@ -19,8 +19,11 @@ public class VotingProcess {
         outro.setOptions("", "", "", "", "");
         outro.setButtons("Back", "", "Submit");
 
+        boolean firstTime = true;
+
         while(true) {
-            if(screen.exitReady()){
+            if(firstTime) {
+                firstTime = false;
                 screen.showTemplate(intro);
                 break;
             }
