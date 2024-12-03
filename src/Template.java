@@ -101,4 +101,12 @@ public class Template implements Serializable {
         return buttons.get(index);
     }
 
+    public String toString(){
+        StringBuilder output = new StringBuilder();
+        output.append("Measure: ").append(getDescription()).append("\nSelected: ");
+        for(Tuple<String, Boolean> option : options){
+            if(option.getSecond()) output.append("\n").append(option.getFirst());
+        }
+        return output.toString();
+    }
 }
