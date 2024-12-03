@@ -6,19 +6,26 @@ public class VotingManager {
 
     public static void runVotingManager(int debugLevel) throws IOException, InterruptedException {
         CardReader cardReader = new CardReader();
-
+        boolean newProcess = true;
         while(true){
-            if(cardReader.cardPresent())
+
+            if(cardReader.cardPresent() && newProcess)
             {
+                newProcess = false;
                 if(cardReader.getCardType() == CardReader.cardType.ADMIN){
                     if (debugLevel == 1)
                         System.out.println("Running Admin");
-                    //TODO Run Admin Thread
+                    AdminManager adminManager = new AdminManager();
+                    adminManager.newAdmin(cardReader.getCardNumber());
                 } else {
                     if (debugLevel == 1)
                         System.out.println("Running Voter");
-                    //TODO Run Voter Thread
+                    Voting voting = new Voting();
+                    voting.newVoter(cardReader.getCardNumber());
                 }
+            }
+            if(!cardReader.cardPresent() && !newProcess){
+                newProcess = true;
             }
             Thread.sleep(10);
         }

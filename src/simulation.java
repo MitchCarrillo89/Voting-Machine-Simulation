@@ -85,6 +85,7 @@ public class simulation extends Application {
         //root.setCenter(screen);
         root.setBottom(reader);
         rooty.setCenter(root);
+
         sendObjectToServer("template_done");
 
         Scene scene = new Scene(rooty, 1200, 1000);
@@ -248,6 +249,7 @@ public class simulation extends Application {
         try {
             out.writeObject(object);
             out.flush();
+            out.reset();
             System.out.println("Sent object to server: " + object);
         } catch (IOException e) {
             e.printStackTrace();

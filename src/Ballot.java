@@ -1,11 +1,11 @@
 import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.ListIterator;
 
 public class Ballot {
     private ArrayList<Template> ballot;
-    private int voterID;
+    private String voterID;
 
-    public Ballot(int voterID) {
+    public Ballot(String voterID) {
         ballot = new ArrayList<>();
         this.voterID = voterID;
     }
@@ -14,8 +14,12 @@ public class Ballot {
         ballot.add(template);
     }
 
-    public Iterator<Template> getTemplates(){
-        return ballot.iterator();
+    public ListIterator<Template> getTemplates(){
+        return ballot.listIterator();
+    }
+
+    public int size(){
+        return ballot.size();
     }
 
     public String toString(){
