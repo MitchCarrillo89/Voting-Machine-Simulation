@@ -1,7 +1,7 @@
 import java.io.IOException;
 
 public class BlankBallot {
-    public static Ballot generateBallot(int voterID) {
+    public static Ballot generateBallot(String voterID) {
         System.out.println("Generating blank ballot for voter ID: " + voterID);
 
         // Create a new Ballot object

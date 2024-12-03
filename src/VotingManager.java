@@ -13,11 +13,13 @@ public class VotingManager {
                 if(cardReader.getCardType() == CardReader.cardType.ADMIN){
                     if (debugLevel == 1)
                         System.out.println("Running Admin");
-                    //TODO Run Admin Thread
+                    AdminManager adminManager = new AdminManager();
+                    adminManager.newAdmin(cardReader.getCardNumber());
                 } else {
                     if (debugLevel == 1)
                         System.out.println("Running Voter");
-                    //TODO Run Voter Thread
+                    Voting voting = new Voting();
+                    voting.newVoter(cardReader.getCardNumber());
                 }
             }
             Thread.sleep(10);

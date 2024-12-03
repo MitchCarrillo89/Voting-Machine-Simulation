@@ -2,7 +2,7 @@ public class Voting {
     private boolean votingDone = false;
     private boolean endThread = false;
 
-    public void newVoter(int voterID){
+    public void newVoter(String voterID){
         Ballot blankBallot = BlankBallot.generateBallot(voterID);
 
         if(endThread){return;}

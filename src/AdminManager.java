@@ -2,21 +2,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AdminManager {
-    private int currentAdminID;
+    private String currentAdminID;
     private boolean votingOpen = false;
     private boolean votingClosed = false;
     private boolean adminCompleted = false;
-    private final Screen screen;
+    private final Screen screen = Screen.getInstance();
     private final List<Template> templates;
 
-    public AdminManager(Screen screen) {
-        this.screen = screen;
+    public AdminManager() {
         this.templates = new ArrayList<>();
         setupTemplates();
     }
 
     // Admin login and initialization
-    public void newAdmin(int ID) {
+    public void newAdmin(String ID) {
         currentAdminID = ID;
         System.out.println("Admin logged in with ID: " + ID);
         screen.showTemplate(templates.getFirst()); // Show admin starting template

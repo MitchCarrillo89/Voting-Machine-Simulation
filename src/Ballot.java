@@ -3,9 +3,9 @@ import java.util.ListIterator;
 
 public class Ballot {
     private ArrayList<Template> ballot;
-    private int voterID;
+    private String voterID;
 
-    public Ballot(int voterID) {
+    public Ballot(String voterID) {
         ballot = new ArrayList<>();
         this.voterID = voterID;
     }
