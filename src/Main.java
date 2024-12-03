@@ -28,7 +28,7 @@ public class Main {
         lastProp.setDescription("Its meant to show how the screen functions");
         lastProp.setOptions("pick","any","one","of","these");
         lastProp.setButtons("Back","","Confirm");
-        templates.add(nextProp);
+        templates.add(lastProp);
         Template done = new Template();
         done.setConstraint(1);
         done.setHeader("You are done voting");

@@ -216,7 +216,7 @@ public class simulation extends Application {
                 button1.setOnMouseClicked(event -> {
                     template.getButtons(finalI).setSecond(true);
                     sendObjectToServer(template);
-
+                    System.out.println("Button clicked: " + template.getButtons(finalI).getFirst());
                 });
             } else{
                 Region blankSpace = new Region();

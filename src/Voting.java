@@ -4,7 +4,7 @@ public class Voting {
     public void newVoter(int voterID){
         Ballot blankBallot = BlankBallot.generateBallot(voterID);
 
-        Ballot filledBallot = VotingProcess.method(blankBallot);
+        Ballot filledBallot = VotingProcess.processBallot(blankBallot);
 
         VoteRecording.submitVote(filledBallot);
 
