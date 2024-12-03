@@ -5,7 +5,7 @@ public class Ballot {
     private ArrayList<Template> ballot;
     private int voterID;
 
-    public Ballot(int voterID) {
+    public Ballot(int voterID, String ballotData) {
         ballot = new ArrayList<>();
         this.voterID = voterID;
     }

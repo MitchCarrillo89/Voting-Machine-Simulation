@@ -86,6 +86,14 @@ public class Template implements Serializable {
 
     }
 
+    public List<Tuple<String, Boolean>> getOptions() {
+        return options;
+    }
+
+    public List<Tuple<String, Boolean>> getButtons() {
+        return buttons;
+    }
+
     public Tuple getOptions(int index){
         Tuple<String, Boolean> nothing = new Tuple<>("", false);
                 if(options.get(index)==null){
