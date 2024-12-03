@@ -9,12 +9,12 @@ public class Printer {
 
     private int count = 1;
 
-    boolean printerError;
+    static boolean printerError;
     public Printer(){
         printerError = false;
         readInput();
     }
-    public String print(String s) throws IOException {
+    public static String print(String s) throws IOException {
         if(!printerError){
             return s;
         }
