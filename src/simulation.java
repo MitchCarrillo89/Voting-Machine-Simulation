@@ -256,6 +256,7 @@ public class simulation extends Application {
         try {
             out.writeObject(object);
             out.flush();
+            out.reset();
             System.out.println("Sent object to server: " + object);
         } catch (IOException e) {
             e.printStackTrace();
