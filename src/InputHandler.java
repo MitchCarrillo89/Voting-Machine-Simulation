@@ -76,7 +76,6 @@ public class InputHandler {
 
                     String msg = (String) message;
                     inputty = msg;
-
                 } else {
                     inputty = "template_done";
                     returnTemplate = (Template) message;
