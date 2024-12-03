@@ -11,8 +11,9 @@ public class Voting {
         try {
             filledBallot = VotingProcess.vote(blankBallot);
         } catch (InterruptedException e) {
+            Monitor.getInstance().sdIssue();
             throw new RuntimeException(e);
-            // TODO alert monitor
+            // TO DO alert monitor
         }
 
         if(endThread){return;}
