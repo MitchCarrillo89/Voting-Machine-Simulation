@@ -4,7 +4,7 @@ import java.util.List;
 public class AdminManager {
     private String currentAdminID;
     private boolean votingOpen = false;
-    private boolean votingClosed = false;
+    private boolean votingClosed = true;
     private boolean adminCompleted = false;
     private final Screen screen = Screen.getInstance();
     private final List<Template> templates;
@@ -25,18 +25,18 @@ public class AdminManager {
         return adminCompleted;
     }
 
-    public boolean isVotingOpen() {
+    public synchronized boolean isVotingOpen() {
         return votingOpen;
     }
 
-    public boolean isVotingClosed() {
+    public synchronized boolean isVotingClosed() {
         return votingClosed;
     }
 
     public void failureDetected() {
         System.out.println("Failure detected. Notifying admin...");
         votingOpen = false;
-        votingClosed = false;
+        votingClosed = true;
         screen.showTemplate(templates.get(2)); // Failure handling screen
     }
 
@@ -68,6 +68,7 @@ public class AdminManager {
                     if ((boolean) screen.returnTemplate().getButtons(0).getSecond()) { // Exit button clicked
                         if ("EXIT".equals(screen.returnTemplate().getButtons(0).getFirst())) {
                             System.out.println("Exiting admin workflow...");
+                            CardReader.getInstance().ejectCard();
                             break; // Exit the workflow
                         }
                     }
@@ -111,8 +112,11 @@ public class AdminManager {
                         index = 0; // Move back to the admin panel
                         continue;
                     } else if ((boolean) screen.returnTemplate().getButtons(2).getSecond()) { // "Finish" button clicked
+                        if(index == 1) openVoting();
+                        else if(index == 2) closeVoting();
                         if ("FINISH".equals(screen.returnTemplate().getButtons(2).getFirst())) {
                             System.out.println("Admin setup complete. Voting started.");
+                            CardReader.getInstance().ejectCard();
                             break; // Exit the workflow
                         }
                     }

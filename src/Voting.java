@@ -19,6 +19,8 @@ public class Voting {
 
         VoteRecording.submitVote(filledBallot);
 
+        CardReader.getInstance().eraseEjectCard();
+
         votingDone = true;
     }
 
