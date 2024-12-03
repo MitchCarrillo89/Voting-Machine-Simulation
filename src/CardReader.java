@@ -30,8 +30,6 @@ public class CardReader {
     public void ejectCard() {
         if (cardIn) {
             cardIn = false;
-        } else {
-
         }
     }
     public void eraseEjectCard() {
@@ -50,6 +48,7 @@ public class CardReader {
 
     private void readInput() {
         new Thread(() -> {
+            System.out.println("Ready for Card Insertion:");
             while (true) {
                 String idtype = handler.getInput().toLowerCase();
                 switch (idtype) {
